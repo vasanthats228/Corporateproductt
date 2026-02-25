@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly || CORPORATE PRODUCT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a1929, #1e3a6b);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        .logo img {
+            max-width: 280px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .loading-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .loading-text span {
+            animation: dots 1.5s infinite;
+            display: inline-block;
+        }
+
+        .loading-text span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-text span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dots {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f97316, #facc15, #2563eb);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .percentage {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 15px 0;
+            text-shadow: 0 0 20px rgba(249,115,22,0.5);
+        }
+
+        .percentage span {
+            background: linear-gradient(135deg, #f97316, #facc15);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .status {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="Stacklylogo.webp" alt="Stackly" id="logo" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjgwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDI4MCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHRleHQgeD0iMjAiIHk9IjYwIiBmb250LWZhbWlseT0iTW9udHNlcnJhdCIgZm9udC1zaXplPSI0MiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI4MDAiPlNUQUNLTFk8L3RleHQ+PC9zdmc+';">
+        </div>
+
+        <div class="loading-text">
+            LOADING<span>.</span><span>.</span><span>.</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="percentage">
+            <span id="percentage">0</span>%
+        </div>
+
+        <div class="status" id="status">Initializing...</div>
+    </div>
+
+    <script>
+        (function() {
+            const messages = ['Initializing...', 'Loading...', 'Almost there...', 'Ready!'];
+            const progressFill = document.getElementById('progressFill');
+            const percentageSpan = document.getElementById('percentage');
+            const statusDiv = document.getElementById('status');
+            
+            let percent = 0;
+            
+            const interval = setInterval(() => {
+                percent++;
+                percentageSpan.textContent = percent;
+                progressFill.style.width = percent + '%';
+                
+                if (percent === 30) statusDiv.textContent = messages[1];
+                if (percent === 60) statusDiv.textContent = messages[2];
+                if (percent === 90) statusDiv.textContent = messages[3];
+                
+                if (percent === 100) {
+                    clearInterval(interval);
+                    statusDiv.textContent = 'Complete!';
+                    // Optional: redirect after complete
+                    setTimeout(() => window.location.href = 'home1.html', 500);
+                }
+            }, 25);
+        })();
+    </script>
+</body>
+</html>

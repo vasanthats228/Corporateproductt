@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stackly – Login | Corporate Product</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ----- RESET / GLOBAL ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            color: #1e1e1e;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Header placeholder - will be filled by fetch */
+        #header-placeholder {
+            width: 100%;
+        }
+
+        /* Footer placeholder */
+        #footer-placeholder {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* ===== LOGIN SECTION – dynamic spacing based on header height ===== */
+        .login-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at top, #feca57, #b86f0e);
+            padding: 40px 20px;
+            min-height: 100vh; /* will be adjusted by JS */
+            overflow: hidden;
+            width: 100%;
+            transition: min-height 0.2s;
+        }
+
+        /* ===== SHAPES ===== */
+        .shape {
+            position: absolute;
+            opacity: .25;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .shape.one {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: #fdb44b;
+            top: 10%;
+            left: 20%;
+        }
+        .shape.two {
+            width: 120px;
+            height: 60px;
+            border-radius: 40px;
+            background: #fdcd6d;
+            top: 40%;
+            left: 10%;
+        }
+        .shape.three {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 18px solid #fece8c;
+            bottom: 15%;
+            right: 20%;
+        }
+        @keyframes float {
+            50% { transform: translateY(-20px); }
+        }
+
+        /* ===== LOGIN CARD ===== */
+        .login-card {
+            width: 380px;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            color: #fff;
+            z-index: 2;
+            position: relative;
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            margin: 0 auto;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo img {
+            height: 40px;
+            cursor: pointer;
+            filter: brightness(0) invert(1);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: #feca57;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+        .field label {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 6px;
+            display: block;
+            color: #ffe6b3;
+        }
+        .field input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: white;
+            color: #1a1a2e;
+            border: 1px solid transparent;
+            transition: border 0.2s;
+        }
+        .field input:focus {
+            border: 1px solid #feca57;
+            box-shadow: 0 0 0 3px rgba(254, 202, 87, 0.3);
+        }
+
+        .error {
+            font-size: 12px;
+            color: #ffb3b3;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .forgot {
+            text-align: right;
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+        .forgot a {
+            color: #feca57;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .forgot a:hover {
+            text-decoration: underline;
+            color: #ffdb8a;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #feca57;
+            color: #1e1e1e;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 8px 16px rgba(254, 202, 87, 0.3);
+        }
+        .btn:hover {
+            background: #ffdb6b;
+            transform: translateY(-2px);
+        }
+
+        .or {
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+            margin: 18px 0;
+            color: #ffe6b3;
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+        }
+        .social button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .social button:hover {
+            transform: translateY(-3px);
+            background: #feca57;
+        }
+        .social img {
+            height: 18px;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 18px;
+            color: #ffe6b3;
+        }
+        .footer-text a {
+            color: #feca57;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .login-section {
+                padding: 30px 16px;
+            }
+            .login-card {
+                width: 90%;
+                max-width: 400px;
+                padding: 30px 20px;
+            }
+            .login-card h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 25px 16px;
+            }
+            .login-card h2 {
+                font-size: 1.3rem;
+            }
+            .social button {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER PLACEHOLDER (loaded from header.html) -->
+    <div id="header-placeholder"></div>
+    <!-- <br><br><br><br><br><br> -->
+
+    <!-- LOGIN SECTION – spacing handled by JavaScript -->
+    <section class="login-section" id="loginSection">
+        <div class="shape one"></div>
+        <div class="shape two"></div>
+        <div class="shape three"></div>
+
+        <div class="login-card">
+            <div class="logo">
+                <a href="home2.html">
+                    <img src="Stacklylogo.webp" alt="Stackly" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'45\' height=\'45\' viewBox=\'0 0 45 45\'%3E%3Crect width=\'45\' height=\'45\' fill=\'%23feca57\'/%3E%3Ctext x=\'8\' y=\'30\' fill=\'white\' font-size=\'20\' font-weight=\'bold\'%3ES%3C/text%3E%3C/svg%3E';">
+                </a>
+            </div>
+
+            <h2>LOGIN <br>CORPORATE PRODUCT</h2>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                    <div class="error" id="passError">
+                        <i class="fas fa-exclamation-circle"></i> 8+ chars, 1 uppercase, 1 number, 1 special
+                    </div>
+                </div>
+
+                <div class="forgot">
+                    <a href="4042.html">Forgot Password?</a>
+                </div>
+
+                <button class="btn" type="submit">Log in</button>
+            </form>
+
+            <div class="or">or continue with</div>
+
+            <div class="social">
+                <button onclick="redirectTo404()" aria-label="Google login">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google">
+                </button>
+                <button onclick="redirectTo404()" aria-label="GitHub login">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+                </button>
+                <button onclick="redirectTo404()" aria-label="Facebook login">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" alt="Facebook">
+                </button>
+            </div>
+
+            <div class="footer-text">
+                Don’t have an account? <a href="signin2.html">Sign up</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER PLACEHOLDER -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // ===== CLEAN, RELIABLE IMPLEMENTATION =====
+        (function() {
+            // --- HEADER & FOOTER LOADER ---
+            function loadHeaderAndFooter() {
+                // Load header
+                fetch('header2.html')
+                    .then(response => {
+                        if (!response.ok) throw new Error('Header file not found');
+                        return response.text();
+                    })
+                    .then(data => {
+                        document.getElementById('header-placeholder').innerHTML = data;
+                        
+                        // After header loads, initialize everything
+                        setTimeout(() => {
+                            initHeaderInteractions();
+                            adjustSpacing();
+                        }, 50);
+                    })
+                    .catch(error => {
+                        console.warn('Header could not be loaded:', error);
+                        document.getElementById('header-placeholder').innerHTML = 
+                            '<header style="background: #feca57; padding: 20px; text-align: center; font-weight: bold;">Stackly Header</header>';
+                        setTimeout(() => {
+                            initHeaderInteractions();
+                            adjustSpacing();
+                        }, 50);
+                    });
+
+                // Load footer
+                fetch('footer2.html')
+                    .then(response => {
+                        if (!response.ok) throw new Error('Footer file not found');
+                        return response.text();
+                    })
+                    .then(data => {
+                        document.getElementById('footer-placeholder').innerHTML = data;
+                    })
+                    .catch(error => {
+                        console.warn('Footer could not be loaded:', error);
+                        document.getElementById('footer-placeholder').innerHTML = 
+                            '<footer style="background: #1a1a2e; color: white; padding: 30px; text-align: center;">© 2025 Stackly</footer>';
+                    });
+            }
+
+            // --- SPACING ADJUSTMENT (NO WHITE SPACE) ---
+            function adjustSpacing() {
+                const header = document.querySelector('.header');
+                const loginSection = document.getElementById('loginSection');
+                
+                if (header && loginSection) {
+                    const headerHeight = header.offsetHeight;
+                    loginSection.style.minHeight = `calc(100vh - ${headerHeight}px)`;
+                    
+                    // Log success (remove in production)
+                    console.log(`Header height: ${headerHeight}px, spacing adjusted`);
+                }
+            }
+
+            // --- HEADER INTERACTIONS (HAMBURGER MENU) ---
+            function initHeaderInteractions() {
+                const menuToggle = document.getElementById('menuToggle');
+                const navMenu = document.getElementById('navMenu');
+                const dropdownBtn = document.getElementById('homeDropdownBtn');
+                const homeDropdown = document.getElementById('homeDropdown');
+
+                // Mobile menu toggle
+                if (menuToggle && navMenu) {
+                    // Remove any existing listeners (clean slate)
+                    const newMenuToggle = menuToggle.cloneNode(true);
+                    menuToggle.parentNode.replaceChild(newMenuToggle, menuToggle);
+                    
+                    newMenuToggle.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        this.classList.toggle('active');
+                        navMenu.classList.toggle('active');
+                        
+                        if (navMenu.classList.contains('active')) {
+                            document.body.style.overflow = 'hidden';
+                            if (homeDropdown) {
+                                homeDropdown.classList.remove('show');
+                                if (dropdownBtn) dropdownBtn.classList.remove('active');
+                            }
+                        } else {
+                            document.body.style.overflow = 'auto';
+                        }
+                    });
+                }
+
+                // Dropdown toggle
+                if (dropdownBtn && homeDropdown) {
+                    const newDropdownBtn = dropdownBtn.cloneNode(true);
+                    dropdownBtn.parentNode.replaceChild(newDropdownBtn, dropdownBtn);
+                    
+                    newDropdownBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        this.classList.toggle('active');
+                        homeDropdown.classList.toggle('show');
+                    });
+                }
+
+                // Close menu when clicking links (mobile)
+                document.querySelectorAll('.nav-menu a').forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 768) {
+                            const toggle = document.getElementById('menuToggle');
+                            const menu = document.getElementById('navMenu');
+                            if (toggle) toggle.classList.remove('active');
+                            if (menu) menu.classList.remove('active');
+                            document.body.style.overflow = 'auto';
+                            
+                            const dropBtn = document.getElementById('homeDropdownBtn');
+                            const dropContent = document.getElementById('homeDropdown');
+                            if (dropContent) dropContent.classList.remove('show');
+                            if (dropBtn) dropBtn.classList.remove('active');
+                        }
+                    });
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    const btn = document.getElementById('homeDropdownBtn');
+                    const dropdown = document.getElementById('homeDropdown');
+                    
+                    if (btn && dropdown && !btn.contains(e.target) && !dropdown.contains(e.target)) {
+                        dropdown.classList.remove('show');
+                        btn.classList.remove('active');
+                    }
+                });
+
+                // Handle resize
+                window.addEventListener('resize', function() {
+                    adjustSpacing();
+                    
+                    if (window.innerWidth > 768) {
+                        const toggle = document.getElementById('menuToggle');
+                        const menu = document.getElementById('navMenu');
+                        if (toggle) toggle.classList.remove('active');
+                        if (menu) menu.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                        
+                        const btn = document.getElementById('homeDropdownBtn');
+                        const dropdown = document.getElementById('homeDropdown');
+                        if (dropdown) dropdown.classList.remove('show');
+                        if (btn) btn.classList.remove('active');
+                    }
+                });
+            }
+
+            // --- LOGIN FORM VALIDATION ---
+            function initLoginForm() {
+                const form = document.getElementById('loginForm');
+                const passwordInput = document.getElementById('password');
+                const errorDiv = document.getElementById('passError');
+
+                if (form) {
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+
+                        // Password: 8+ chars, 1 uppercase, 1 number, 1 special
+                        const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+                        if (!regex.test(passwordInput.value)) {
+                            errorDiv.style.display = 'block';
+                            return;
+                        }
+
+                        errorDiv.style.display = 'none';
+                        window.location.href = '4042.html';
+                    });
+                }
+            }
+
+            // --- REDIRECT HELPER ---
+            window.redirectTo404 = function() {
+                window.location.href = '4042.html';
+            };
+
+            // --- INITIALIZE EVERYTHING ---
+            document.addEventListener('DOMContentLoaded', function() {
+                loadHeaderAndFooter();
+                initLoginForm();
+            });
+
+            // Also run on window load as fallback
+            window.addEventListener('load', function() {
+                setTimeout(adjustSpacing, 200); // Extra safety
+            });
+        })();
+    </script>
+</body>
+</html>

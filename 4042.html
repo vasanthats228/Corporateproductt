@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 | Page Not Found - Stackly</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html, body{
+  width:100%;
+  height:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg, #1e2b4f 0%, #2c3e6e 100%); /* Deep navy to slate - matching header */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  position:relative;
+}
+
+/* ===== BACKGROUND SHAPES ===== */
+.shape{
+  position:absolute;
+  border-radius:50%;
+  opacity:.2;
+  animation:float 8s infinite alternate ease-in-out;
+  max-width:100%;
+}
+
+.shape.one{
+  width:220px;
+  height:220px;
+  background:#ffcd7e; /* Soft amber accent */
+  top:-80px;
+  left:-60px;
+  opacity:0.15;
+}
+
+.shape.two{
+  width:180px;
+  height:180px;
+  background:#ffcd7e; /* Soft amber accent */
+  bottom:-70px;
+  right:-50px;
+  animation-duration:10s;
+  opacity:0.12;
+}
+
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(25px)}
+}
+
+/* ===== CARD ===== */
+.card{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(18px);
+  padding:48px 36px;
+  border-radius:22px;
+  width:100%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 35px 70px rgba(0,0,0,.3);
+  animation:fadeIn .8s ease;
+  margin:16px;
+  border:1px solid rgba(255,205,126,0.2); /* Subtle amber border */
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== TEXT ===== */
+.code{
+  font-size:90px;
+  font-weight:700;
+  letter-spacing:4px;
+  line-height:1;
+  animation:pulse 2s infinite;
+  background: linear-gradient(135deg, #ffffff 0%, #ffcd7e 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+h2{
+  margin-top:14px;
+  font-size:22px;
+  color:#ffffff;
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+
+p{
+  font-size:14px;
+  opacity:.9;
+  margin:16px 0 28px;
+  color:rgba(255,255,255,0.85);
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  width:100%;
+  max-width:220px;
+  padding:12px 24px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:600;
+  background:#ffcd7e; /* Soft amber - matching header accent */
+  color:#1e2b4f; /* Deep navy text */
+  transition:.3s ease;
+  box-shadow:0 4px 12px rgba(255,205,126,0.2);
+  font-family:'Inter',sans-serif;
+}
+
+.btn:hover{
+  background:#ffb954; /* Darker amber on hover */
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(255,205,126,0.3);
+}
+
+/* ===== MOBILE FIX ===== */
+@media(max-width:480px){
+  .card{
+    padding:38px 24px;
+  }
+  .code{
+    font-size:72px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Shapes with new amber color -->
+<div class="shape one"></div>
+<div class="shape two"></div>
+
+<!-- Card -->
+<div class="card">
+  <div class="code">404</div>
+  <h2>Page Not Found</h2>
+  <p>
+    The page you are looking for does not exist or has been moved.
+  </p>
+
+  <button class="btn" onclick="location.href='home2.html'">
+    Go Back to Home
+  </button>
+</div>
+
+</body>
+</html>

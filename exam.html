@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly – Login | Corporate Product</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ===== BODY ===== */
+body{
+    font-family:'Inter',sans-serif;
+    background:#1e1e1e; /* MATCH HEADER & FOOTER */
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+}
+
+/* ===== HEADER PLACEHOLDER (NO GAP) ===== */
+#header-placeholder{
+    width:100%;
+    min-height:0; /* REMOVED WHITE SPACE */
+}
+
+/* ===== LOGIN SECTION ===== */
+.login-section{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:radial-gradient(circle at top,#feca57,#b86f0e);
+    padding:20px 20px 40px; /* NO TOP GAP */
+    min-height:calc(100vh - 80px);
+    overflow:hidden;
+}
+
+/* ===== SHAPES ===== */
+.shape{
+    position:absolute;
+    opacity:.25;
+    animation:float 8s ease-in-out infinite;
+    pointer-events:none;
+}
+.shape.one{
+    width:160px;height:160px;
+    border-radius:50%;
+    background:#fdb44b;
+    top:10%;left:20%;
+}
+.shape.two{
+    width:120px;height:60px;
+    border-radius:40px;
+    background:#fdcd6d;
+    top:40%;left:10%;
+}
+.shape.three{
+    width:200px;height:200px;
+    border-radius:50%;
+    border:18px solid #fece8c;
+    bottom:15%;right:20%;
+}
+@keyframes float{
+    50%{transform:translateY(-20px);}
+}
+
+/* ===== LOGIN CARD ===== */
+.login-card{
+    width:380px;
+    padding:35px;
+    border-radius:20px;
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(18px);
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+    border:1px solid rgba(254,202,87,.3);
+    z-index:2;
+}
+
+/* ===== LOGO ===== */
+.logo{text-align:center;margin-bottom:25px;}
+.logo img{
+    height:40px;
+    filter:brightness(0) invert(1);
+}
+
+/* ===== TEXT ===== */
+.login-card h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:1.5rem;
+    color:#feca57;
+}
+
+/* ===== FORM ===== */
+.field{margin-bottom:16px;}
+.field label{
+    font-size:13px;
+    color:#ffe6b3;
+    margin-bottom:6px;
+    display:block;
+}
+.field input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    outline:none;
+    font-size:14px;
+}
+
+/* ===== ERROR ===== */
+.error{
+    font-size:12px;
+    color:#ffb3b3;
+    display:none;
+    margin-top:6px;
+}
+
+/* ===== FORGOT ===== */
+.forgot{
+    text-align:right;
+    font-size:12px;
+    margin-bottom:16px;
+}
+.forgot a{
+    color:#feca57;
+    text-decoration:none;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#feca57;
+    color:#1e1e1e;
+    font-weight:700;
+    cursor:pointer;
+}
+.btn:hover{background:#ffdb6b;}
+
+/* ===== SOCIAL ===== */
+.or{text-align:center;margin:18px 0;color:#ffe6b3;font-size:12px;}
+.social{
+    display:flex;
+    gap:10px;
+}
+.social button{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    background:#fff;
+}
+.social img{height:18px;}
+
+/* ===== FOOTER TEXT ===== */
+.footer-text{
+    text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    color:#ffe6b3;
+}
+
+/* ===== FOOTER PLACEHOLDER ===== */
+#footer-placeholder{
+    margin-top:auto;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+    .login-card{width:90%;padding:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div id="header-placeholder"></div>
+
+<!-- LOGIN -->
+<section class="login-section">
+    <div class="shape one"></div>
+    <div class="shape two"></div>
+    <div class="shape three"></div>
+
+    <div class="login-card">
+        <div class="logo">
+            <a href="index.html">
+                <img src="Stacklylogo.webp" alt="Stackly">
+            </a>
+        </div>
+
+        <h2>LOGIN<br>CORPORATE PRODUCT</h2>
+
+        <form id="loginForm">
+            <div class="field">
+                <label>Email</label>
+                <input type="email" required>
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="password" required>
+                <div class="error" id="passError">
+                    Password must be 8+ chars, 1 uppercase, 1 number & 1 special character
+                </div>
+            </div>
+
+            <div class="forgot">
+                <a href="404.html">Forgot Password?</a>
+            </div>
+
+            <button class="btn" type="submit">Log in</button>
+        </form>
+
+        <div class="or">or continue with</div>
+        <div class="social">
+            <button onclick="go404()"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"></button>
+            <button onclick="go404()"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"></button>
+            <button onclick="go404()"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg"></button>
+        </div>
+
+        <div class="footer-text">
+            Don’t have an account? <a href="signin.html">Sign up</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+/* LOGIN VALIDATION */
+const form = document.getElementById("loginForm");
+const passwordInput = document.getElementById("password");
+const errorDiv = document.getElementById("passError");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+    const regex=/^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    if(!regex.test(passwordInput.value)){
+        errorDiv.style.display="block";
+        return;
+    }
+    errorDiv.style.display="none";
+    window.location.href="404.html";
+});
+
+function go404(){
+    window.location.href="404.html";
+}
+
+/* LOAD HEADER & FOOTER */
+document.addEventListener("DOMContentLoaded",()=>{
+    fetch("header.html")
+        .then(r=>r.text())
+        .then(d=>document.getElementById("header-placeholder").innerHTML=d)
+        .catch(()=>document.getElementById("header-placeholder").innerHTML=
+            "<header style='background:#1e1e1e;color:#fff;padding:20px;text-align:center'>Header Missing</header>");
+
+    fetch("footer.html")
+        .then(r=>r.text())
+        .then(d=>document.getElementById("footer-placeholder").innerHTML=d)
+        .catch(()=>document.getElementById("footer-placeholder").innerHTML=
+            "<footer style='background:#1e1e1e;color:#fff;padding:40px;text-align:center'>Footer Missing</footer>");
+});
+</script>
+
+</body>
+</html>
